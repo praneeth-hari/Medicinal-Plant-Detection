@@ -16,6 +16,31 @@ A full-stack application that combines **deep learning-based plant detection** w
 
 ---
 
+## 📊 Model Results
+
+Measured by `ml/train.py` and saved in `backend/data/training_metrics_report.json` (MobileNetV3-Small, 78 plant classes, 6,884 images split 4,784 train / 999 validation / 1,101 test):
+
+| Metric | Value |
+|---|---|
+| Test accuracy | **86.7%** (0.8674) |
+| Test accuracy with backgrounds swapped | **78.9%** (0.7893) |
+| Macro precision / recall / F1 | 88.8% / 86.7% / 87.1% |
+| Average inference time | 9.09 ms per image |
+
+How to read these numbers:
+
+- "Backgrounds swapped" means the same test photos re-scored after `ml/augment.py` replaces each photo's background with one drawn from the training images. The training code notes that the raw photos have a strong per-class background bias, so this checks whether the model relies on backgrounds. It is a synthetic robustness check, not a test on new real-world photos.
+- These are single-run figures from one random split of one dataset. The repository does not check whether near-duplicate photos appear in both train and test, so real-world accuracy may be lower.
+- The model weights and image dataset are not included in the repository (`data/` is git-ignored), so these numbers cannot be reproduced without supplying the dataset and re-running training.
+
+---
+
+## ⚠️ Medical Disclaimer
+
+This project is an educational and engineering demonstration. Plant identification from a photo can be wrong, and the information in the assistant's answers (uses, preparation, precautions) is **not medical advice**. Do not use it to decide whether a plant is safe to eat or use, or to diagnose or treat any condition. Consult a qualified healthcare professional or botanist.
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -30,8 +55,8 @@ A full-stack application that combines **deep learning-based plant detection** w
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/Medicinal-Plant-RAG.git
-cd Medicinal-Plant-RAG
+git clone https://github.com/praneeth-hari/Medicinal-Plant-Detection.git
+cd Medicinal-Plant-Detection
 ```
 
 #### Windows (PowerShell)
@@ -126,7 +151,7 @@ npm run dev
 ## 📁 Project Structure
 
 ```
-Medicinal-Plant-RAG/
+Medicinal-Plant-Detection/
 ├── backend/               # FastAPI backend (run from this folder)
 │   ├── main.py            # App entry point
 │   ├── api/               # Routes (v1/endpoints) and dependencies
@@ -167,4 +192,3 @@ Contributions are welcome! Please follow these steps:
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
-<!-- TODO: Add LICENSE file -->
