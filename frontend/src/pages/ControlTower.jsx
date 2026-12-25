@@ -403,12 +403,12 @@ export default function ControlTower() {
             <div className="glass-card flex flex-col h-[520px]">
               <h3 className="text-lg font-bold text-surface-800 dark:text-surface-100 mb-3 flex items-center gap-2">
                 <Terminal className="w-5 h-5 text-accent-500" />
-                {config.DEMO_MODE ? 'Agent Operations Stream' : 'Live Agent Operations Stream'}
+                {config.DEMO_MODE ? 'Agent Operations Stream' : 'Simulated Agent Operations Stream'}
               </h3>
               <p className="text-xs text-surface-650 dark:text-surface-400 mb-4">
                 {config.DEMO_MODE
                   ? 'Activity logs appear here when the app runs with its server.'
-                  : 'Real-time activity logs streaming from the active agent pipelines in the background.'}
+                  : 'Simulation: these lines are sample messages picked at random, not real agent activity.'}
               </p>
 
               <div className="flex-1 bg-neutral-950/80 rounded-xl p-4 font-mono text-xs text-emerald-400 overflow-y-auto space-y-2.5 border border-white/5 shadow-inner">
