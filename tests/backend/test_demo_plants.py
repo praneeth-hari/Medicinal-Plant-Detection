@@ -17,9 +17,7 @@ def _without(plant, *keys):
 
 
 def test_demo_records_match_the_seed_data_word_for_word():
-    assert [_without(p, "id", "image_url") for p in DEMO_PLANTS] == [
-        _without(p, "image_url") for p in PLANTS_SEED_DATA
-    ]
+    assert [_without(p, "id") for p in DEMO_PLANTS] == PLANTS_SEED_DATA
 
 
 def test_demo_ids_match_the_ids_used_by_the_sample_scans():

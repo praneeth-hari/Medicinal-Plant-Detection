@@ -21,6 +21,7 @@ alembic upgrade head            # optional: tables are also created on startup
 
 # One-time: seed plants and build the search index
 python scripts/seed_plants.py
+# Already seeded and only want the current photos? Add --images-only
 python scripts/build_index.py
 
 uvicorn main:app --reload --port 8000

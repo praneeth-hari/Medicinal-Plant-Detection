@@ -119,6 +119,12 @@ export function PlantLibrary() {
         </div>
       )}
 
+      {!config.DEMO_MODE && (
+        <p className="text-[11px] text-surface-500 dark:text-surface-400">
+          <a href="/plant-photos/credits.html" target="_blank" rel="noreferrer" className="underline">Photo authors and licences</a>
+        </p>
+      )}
+
       {/* Search Input Bar */}
       <form onSubmit={handleSearchSubmit} className="flex gap-2 max-w-md glass border border-surface-200 dark:border-white/10 p-1.5 rounded-2xl shadow-md">
         <Input
