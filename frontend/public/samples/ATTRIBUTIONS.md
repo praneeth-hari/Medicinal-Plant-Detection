@@ -1,7 +1,8 @@
 # Sample Image Attributions
 
 The three leaf images in this directory (`neem.jpg`, `giloy.jpg`, `aloe_vera.jpg`)
-are used as one-click demo samples on the Plant Detection page.
+are used as one-click demo samples on the Plant Detection page, and as the
+photos for these three plants in the demo-mode Plant Catalog.
 
 ## Source
 

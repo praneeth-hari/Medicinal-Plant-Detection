@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Scan, MessageSquare, Sprout, ArrowRight, Activity, Cpu, CheckCircle } from 'lucide-react';
+import { Scan, MessageSquare, Sprout, ArrowRight, Activity, Cpu, CheckCircle, AlertTriangle, Info } from 'lucide-react';
 import Card from '../components/common/Card';
 import Button from '../components/common/Button';
 import { ROUTES } from '../utils/routes';
@@ -9,6 +9,25 @@ import { getDetectionHistory } from '../api/detection';
 import { getSessions } from '../api/chat';
 import client from '../api/client';
 import config from '../config/config';
+
+const CHECKING = 'Checking...';
+
+// The dots use size-2 because ayurveda-theme.css forces every w-2 h-2 dot to green
+const STATUS_STYLES = {
+  Online: { text: 'text-primary-600 dark:text-primary-400', dot: 'bg-primary-500 animate-pulse' },
+  Offline: { text: 'text-red-600 dark:text-red-400', dot: 'bg-red-500' },
+  Demo: { text: 'text-amber-700 dark:text-amber-400', dot: 'bg-amber-500' },
+  [CHECKING]: { text: 'text-surface-500 dark:text-surface-400', dot: 'bg-surface-400' },
+};
+
+// One line under the monitors that always agrees with the statuses above it
+function summariseStatuses(statuses) {
+  const values = Object.values(statuses);
+  if (values.includes('Demo')) return { text: 'Demo mode: no server connected', Icon: Info, color: 'text-amber-600' };
+  if (values.includes(CHECKING)) return { text: 'Checking systems...', Icon: Activity, color: 'text-surface-400' };
+  if (values.includes('Offline')) return { text: 'Some systems are offline', Icon: AlertTriangle, color: 'text-red-500' };
+  return { text: 'All systems operational', Icon: CheckCircle, color: 'text-primary-600 dark:text-primary-500' };
+}
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -20,23 +39,26 @@ export function Dashboard() {
   const [loading, setLoading] = useState(true);
 
   // System Statuses
+  const initialStatus = config.DEMO_MODE ? 'Demo' : CHECKING;
   const [systemStatuses, setSystemStatuses] = useState({
-    detection: 'Checking...',
-    rag: 'Checking...',
-    ollama: 'Checking...',
+    detection: initialStatus,
+    rag: initialStatus,
+    ollama: initialStatus,
   });
 
   useEffect(() => {
     async function fetchMetricsAndStatus() {
-      try {
-        const [detRes, chatRes] = await Promise.all([
-          getDetectionHistory({ skip: 0, limit: 100 }).catch(() => ({ data: [] })),
-          getSessions().catch(() => [])
-        ]);
-        setDetectionsCount(detRes.data?.length || 0);
-        setChatsCount(chatRes.length || 0);
-      } catch (err) {
-        console.warn('Failed to load dashboard metrics:', err);
+      if (!config.DEMO_MODE) {
+        try {
+          const [detRes, chatRes] = await Promise.all([
+            getDetectionHistory({ skip: 0, limit: 100 }).catch(() => ({ data: [] })),
+            getSessions().catch(() => [])
+          ]);
+          setDetectionsCount(detRes.data?.length || 0);
+          setChatsCount(chatRes.length || 0);
+        } catch (err) {
+          console.warn('Failed to load dashboard metrics:', err);
+        }
       }
 
       const stored = localStorage.getItem('mediplant_favorites');
@@ -49,6 +71,8 @@ export function Dashboard() {
         }
       }
       setLoading(false);
+
+      if (config.DEMO_MODE) return; // no server to check
 
       // Perform a health check of backend
       try {
@@ -77,6 +101,13 @@ export function Dashboard() {
     }
     fetchMetricsAndStatus();
   }, []);
+
+  const monitors = [
+    { name: 'AI Plant Classifier', status: systemStatuses.detection },
+    { name: 'RAG DB Pipeline', status: systemStatuses.rag },
+    { name: 'Ollama Server', status: systemStatuses.ollama },
+  ];
+  const summary = summariseStatuses(systemStatuses);
 
   const stats = [
     { name: 'Total Detections', value: detectionsCount, icon: Scan, color: 'text-primary-600 dark:text-primary-400 bg-primary-500/10 border-primary-500/20' },
@@ -209,34 +240,19 @@ export function Dashboard() {
                 <Cpu className="w-4 h-4 text-primary-650 dark:text-primary-400" /> System Monitors
               </h4>
               <div className="space-y-3">
-                {/* AI Detection */}
-                <div className="flex items-center justify-between text-xs py-1 border-b border-surface-100 dark:border-white/5">
-                  <span className="text-surface-600 dark:text-surface-300 font-bold">AI Plant Classifier</span>
-                  <span className="flex items-center gap-1.5 font-black text-primary-600 dark:text-primary-400 font-mono">
-                    <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-                    {systemStatuses.detection}
-                  </span>
-                </div>
-                {/* RAG Engine */}
-                <div className="flex items-center justify-between text-xs py-1 border-b border-surface-100 dark:border-white/5">
-                  <span className="text-surface-600 dark:text-surface-300 font-bold">RAG DB Pipeline</span>
-                  <span className="flex items-center gap-1.5 font-black text-primary-600 dark:text-primary-400 font-mono">
-                    <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-                    {systemStatuses.rag}
-                  </span>
-                </div>
-                {/* Ollama Status */}
-                <div className="flex items-center justify-between text-xs py-1">
-                  <span className="text-surface-600 dark:text-surface-300 font-bold">Ollama Server</span>
-                  <span className="flex items-center gap-1.5 font-black text-primary-600 dark:text-primary-400 font-mono">
-                    <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-                    {systemStatuses.ollama}
-                  </span>
-                </div>
+                {monitors.map(({ name, status }) => (
+                  <div key={name} className="flex items-center justify-between text-xs py-1 border-b border-surface-100 dark:border-white/5 last:border-b-0">
+                    <span className="text-surface-600 dark:text-surface-300 font-bold">{name}</span>
+                    <span className={`flex items-center gap-1.5 font-black font-mono ${STATUS_STYLES[status].text}`}>
+                      <span className={`size-2 rounded-full flex-shrink-0 ${STATUS_STYLES[status].dot}`} />
+                      {status}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
             <div className="border-t border-surface-200 dark:border-white/5 pt-3 mt-4 text-[10px] text-surface-450 flex items-center gap-1 font-semibold">
-              <CheckCircle className="w-3.5 h-3.5 text-primary-600 dark:text-primary-500" /> All systems operational
+              <summary.Icon className={`w-3.5 h-3.5 flex-shrink-0 ${summary.color}`} /> {summary.text}
             </div>
           </Card>
         </motion.div>
