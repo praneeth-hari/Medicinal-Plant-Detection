@@ -9,7 +9,7 @@
     "habitat": "Grows widely in tropical and subtropical regions of Asia, commonly cultivated in Indian households and gardens.",
     "preparation_methods": "Infusion (Tulsi tea) made by boiling leaves in water, fresh leaf juice, or chewing raw leaves.",
     "precautions": "May lower blood sugar levels. Avoid excessive use during pregnancy and before surgeries due to potential mild blood-thinning properties.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/tulsi.jpg"
   },
   {
     "id": 2,
@@ -33,7 +33,7 @@
     "habitat": "Thrives in dry, subtropical regions of India, the Middle East, and parts of Africa.",
     "preparation_methods": "Root powder mixed with warm milk or honey, or consumed as standardized capsule extracts.",
     "precautions": "May stimulate thyroid hormones. Avoid during pregnancy as large doses can trigger uterine contractions.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/ashwagandha.jpg"
   },
   {
     "id": 4,
@@ -57,7 +57,7 @@
     "habitat": "Wet wetlands, shallow waters, and marshy shores of tropical regions globally.",
     "preparation_methods": "Leaf juice, infusion of dried herb, or dried herb powder mixed with clarified butter (ghee).",
     "precautions": "May cause mild stomach upset or nausea if consumed on an empty stomach. Standard precautions apply for pregnant women.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/brahmi.jpg"
   },
   {
     "id": 6,
@@ -69,7 +69,7 @@
     "habitat": "Requires warm temperatures and significant annual rainfall to thrive; widely cultivated in Southern Asia.",
     "preparation_methods": "Rhizome powder used in culinary dishes, mixed with warm milk (golden milk), or applied topically as a paste.",
     "precautions": "Generally safe, but therapeutic doses should be avoided by individuals with gallstones or bile duct obstructions.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/turmeric.jpg"
   },
   {
     "id": 7,
@@ -81,7 +81,7 @@
     "habitat": "Grows throughout subtropical forests in India and neighboring Asian countries.",
     "preparation_methods": "Fresh juice of fruits, dried fruit powder, or consumed raw/pickled.",
     "precautions": "High acidity may cause discomfort in individuals prone to acid reflux. Mild antiplatelet effects.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/amla.jpg"
   },
   {
     "id": 8,
@@ -93,7 +93,7 @@
     "habitat": "Prefers damp soils and partial shade, spreading rapidly in temperate climates.",
     "preparation_methods": "Infusion of fresh leaves (mint tea), essential oil inhalations, or fresh leaf paste.",
     "precautions": "May worsen symptoms of gastroesophageal reflux disease (GERD) by relaxing the lower esophageal sphincter.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/mint.jpg"
   },
   {
     "id": 9,
@@ -105,7 +105,7 @@
     "habitat": "Native to India and Sri Lanka, grows in subtropical and tropical climates.",
     "preparation_methods": "Raw leaves added to foods, boiled infusion of leaves, or leaves infused in hair oils.",
     "precautions": "Generally extremely safe in food amounts. Ensure seeds are discarded as they are toxic.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/curry-leaves.jpg"
   },
   {
     "id": 10,
@@ -117,7 +117,7 @@
     "habitat": "Cultivated extensively as an ornamental plant in tropical and subtropical regions.",
     "preparation_methods": "Tea infusion of dried red petals, or flower/leaf paste used as a hair mask.",
     "precautions": "Large medicinal doses may lower blood pressure significantly. Consult a physician if taking antihypertensive drugs.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/hibiscus.jpg"
   },
   {
     "id": 11,
@@ -129,7 +129,7 @@
     "habitat": "Prefers warm, humid, tropical regions with rich, well-draining soil and partial shade.",
     "preparation_methods": "Decoction (ginger tea) of fresh rhizome slices, powdered rhizome capsules, or fresh ginger juice.",
     "precautions": "May exhibit mild antiplatelet effects. Avoid large doses if taking blood thinners or prior to major surgery.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/ginger.jpg"
   },
   {
     "id": 12,
@@ -141,7 +141,7 @@
     "habitat": "Native to Central Asia and northeastern Iran, widely cultivated in temperate and subtropical climates.",
     "preparation_methods": "Raw crushed cloves, garlic oil infusion, or standardized aged garlic extract tablets.",
     "precautions": "Can cause bad breath and body odor. May increase risk of bleeding when taken with anticoagulants. May irritate gastrointestinal tract if consumed raw in excess.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/garlic.jpg"
   },
   {
     "id": 13,
@@ -153,7 +153,7 @@
     "habitat": "Native to northwestern India, widely cultivated in tropical and subtropical regions of Asia, Africa, and South America.",
     "preparation_methods": "Dried leaf powder in capsules or smoothies, fresh leaves cooked as a vegetable, or seed oil.",
     "precautions": "Avoid consuming root extracts as they may contain toxic alkaloids. Consult a doctor during pregnancy due to potential uterine contractions.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/moringa.jpg"
   },
   {
     "id": 14,
@@ -165,7 +165,7 @@
     "habitat": "Tropical regions of Asia, particularly India and Southeast Asia, thriving in full sun and moist, sandy loam soils.",
     "preparation_methods": "Hot water infusion (lemongrass tea) of fresh or dried stalks, or essential oil aromatherapy.",
     "precautions": "Essential oil must be diluted in carrier oil before skin application to avoid contact dermatitis. Avoid internal consumption of essential oil.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/lemongrass.jpg"
   },
   {
     "id": 15,
@@ -177,7 +177,7 @@
     "habitat": "Tropical and subtropical regions of India, growing in rocky, gravelly soils and shaded forest areas.",
     "preparation_methods": "Root powder mixed with warm milk and honey, or root extracts in capsule form.",
     "precautions": "Mild diuretic properties. Avoid if you have a known allergy to asparagus species or severe kidney congestion.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/shatavari.jpg"
   },
   {
     "id": 16,
@@ -201,7 +201,7 @@
     "habitat": "Native to the Indian subcontinent, commonly found growing along riverbanks and dry river beds.",
     "preparation_methods": "Bark powder boiled in water or milk (Arjuna Ksheera Pak), or bark extract capsules.",
     "precautions": "Use under medical supervision if taking pharmaceutical cardiac drugs. Not recommended during pregnancy.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/arjuna.jpg"
   },
   {
     "id": 18,
@@ -213,7 +213,7 @@
     "habitat": "Dry, open forests of India, Nepal, and Southeast Asia, highly drought-resistant.",
     "preparation_methods": "Fruit pulp consumed fresh, dried fruit slice decoction, or fruit powder mixed with water or yogurt.",
     "precautions": "Consuming ripe fruit in large quantities may cause constipation. Avoid excessive consumption of bark/leaves during pregnancy.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/bael.jpg"
   },
   {
     "id": 19,
@@ -225,7 +225,7 @@
     "habitat": "Commonly found in wet, waste areas and marshy lands throughout tropical and subtropical countries.",
     "preparation_methods": "Hair oil infusion of leaf juices, leaf paste for topical application, or juice of fresh leaves.",
     "precautions": "May cause a cooling sensation; use with caution if prone to chills. Avoid internal use during pregnancy.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/bhringraj.jpg"
   },
   {
     "id": 20,
@@ -237,6 +237,6 @@
     "habitat": "Native to Southern Europe and Western Asia, widely cultivated in dry, semi-arid regions.",
     "preparation_methods": "Soaked seeds consumed raw, seed powder mixed with water, or tea infusion of seeds.",
     "precautions": "May lower blood sugar and interact with diabetic medicines. Can cause mild flatulence or diarrhea in sensitive individuals.",
-    "image_url": "/plant-placeholder.svg"
+    "image_url": "/plant-photos/fenugreek.jpg"
   }
 ]

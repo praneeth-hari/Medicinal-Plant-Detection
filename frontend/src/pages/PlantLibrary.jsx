@@ -114,7 +114,8 @@ export function PlantLibrary() {
           <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
           <p className="text-[11px] leading-relaxed">
             <strong className="font-semibold">Demo mode:</strong> these records are for education only and are not medical advice. Leaf photos:{' '}
-            <a href="https://doi.org/10.17632/748f8jkphb.3" target="_blank" rel="noreferrer" className="underline">Pushpa B R; Rani, Shobha (2023)</a>, CC BY 4.0.
+            <a href="https://doi.org/10.17632/748f8jkphb.3" target="_blank" rel="noreferrer" className="underline">Pushpa B R; Rani, Shobha (2023)</a>, CC BY 4.0. Other photos:{' '}
+            <a href="/plant-photos/credits.html" target="_blank" rel="noreferrer" className="underline">Wikimedia Commons authors and licences</a>.
           </p>
         </div>
       )}
