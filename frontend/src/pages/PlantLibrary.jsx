@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sprout, Search, Heart, ArrowRight } from 'lucide-react';
+import { Sprout, Search, Heart, ArrowRight, Info } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
 import Card from '../components/common/Card';
 import Input from '../components/common/Input';
@@ -102,8 +102,22 @@ export function PlantLibrary() {
     <div className="space-y-8 relative z-10 w-full">
       <PageHeader
         title="Botanical Monograph Library"
-        description="Search or browse our verified registry of medicinal plant records and clinical preparation standards."
+        description={
+          config.DEMO_MODE
+            ? 'Search or browse the sample medicinal plant records included with this demo.'
+            : 'Search or browse our verified registry of medicinal plant records and clinical preparation standards.'
+        }
       />
+
+      {config.DEMO_MODE && (
+        <div className="px-3.5 py-2.5 bg-amber-500/10 border border-amber-500/20 rounded-xl text-amber-800 dark:text-amber-300 flex items-start gap-2.5">
+          <Info className="w-4 h-4 flex-shrink-0 mt-0.5 text-amber-600" />
+          <p className="text-[11px] leading-relaxed">
+            <strong className="font-semibold">Demo mode:</strong> these records are for education only and are not medical advice. Leaf photos:{' '}
+            <a href="https://doi.org/10.17632/748f8jkphb.3" target="_blank" rel="noreferrer" className="underline">Pushpa B R; Rani, Shobha (2023)</a>, CC BY 4.0.
+          </p>
+        </div>
+      )}
 
       {/* Search Input Bar */}
       <form onSubmit={handleSearchSubmit} className="flex gap-2 max-w-md glass border border-surface-200 dark:border-white/10 p-1.5 rounded-2xl shadow-md">
