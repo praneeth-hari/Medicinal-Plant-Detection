@@ -74,6 +74,7 @@ export default function ControlTower() {
   const [cmdbLoading, setCmdbLoading]     = useState(false);
   const [cmdbLastSync, setCmdbLastSync]   = useState('');
   const [cmdbError, setCmdbError]         = useState('');
+  const [cmdbInstance, setCmdbInstance]   = useState(''); // address comes from the server
 
   const loadCmdb = async () => {
     setCmdbLoading(true);
@@ -81,6 +82,7 @@ export default function ControlTower() {
     try {
       const res = await apiClient.get('/cmdb/status');
       setCmdbConnected(res.data.connected);
+      setCmdbInstance(res.data.instance || '');
       setCmdbCIs(res.data.cis || []);
       if (!res.data.connected) setCmdbError(res.data.error || 'Not connected');
     } catch (e) {
@@ -980,9 +982,11 @@ export default function ControlTower() {
                 <h2 className="text-lg font-bold text-surface-900 dark:text-white flex items-center gap-2">
                   <Cloud className="w-5 h-5 text-primary-500" /> ServiceNow CMDB Integration
                 </h2>
-                <p className="text-xs text-surface-500 dark:text-surface-400 mt-0.5">
-                  Instance: <span className="font-mono text-primary-600 dark:text-primary-400">https://dev390109.service-now.com</span>
-                </p>
+                {cmdbInstance && (
+                  <p className="text-xs text-surface-500 dark:text-surface-400 mt-0.5">
+                    Instance: <span className="font-mono text-primary-600 dark:text-primary-400">{cmdbInstance}</span>
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-3">
                 {cmdbLastSync && (
@@ -1019,9 +1023,9 @@ export default function ControlTower() {
                 </p>
                 {cmdbError && <p className="text-[10px] text-red-500 mt-0.5">{cmdbError}</p>}
               </div>
-              {cmdbConnected && (
+              {cmdbConnected && cmdbInstance && (
                 <a
-                  href="https://dev390109.service-now.com"
+                  href={cmdbInstance}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ml-auto flex items-center gap-1 text-[10px] text-primary-600 dark:text-primary-400 font-bold hover:underline"
