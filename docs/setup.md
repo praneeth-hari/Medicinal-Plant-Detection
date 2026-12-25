@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Python 3.11+
-- Node.js 18+ and npm
+- Node.js 20+ and npm
 - [Ollama](https://ollama.com), with the model pulled: `ollama pull qwen2.5:3b`
 
 ## Backend
