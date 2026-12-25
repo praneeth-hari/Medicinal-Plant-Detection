@@ -24,6 +24,7 @@ import {
 import { getSettings, updateSettings, getStats, getAuditLogs } from '../api/controlTower';
 import { useToast } from '../hooks/useToast';
 import apiClient from '../api/client';
+import config from '../config/config';
 
 export default function ControlTower() {
   const { addToast } = useToast();
@@ -55,11 +56,13 @@ export default function ControlTower() {
   };
   const scaleX = (idx, series) => (series.length > 1 ? (idx * 100) / (series.length - 1) : 50);
   const [auditLogs, setAuditLogs] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(!config.DEMO_MODE);
   const [isSaving, setIsSaving] = useState(false);
 
   // Visibility simulation logs
-  const [simLogs, setSimLogs] = useState([
+  const [simLogs, setSimLogs] = useState(config.DEMO_MODE ? [
+    { time: new Date().toLocaleTimeString(), type: 'system', message: 'Demo mode: no server connected, so no agents are running' },
+  ] : [
     { time: new Date().toLocaleTimeString(), type: 'system', message: 'AI Control Tower dashboard initialized' },
     { time: new Date().toLocaleTimeString(), type: 'info', message: 'All 5 active agents report nominal status' },
   ]);
@@ -107,7 +110,7 @@ export default function ControlTower() {
   };
 
   useEffect(() => {
-    if (activeTab === 'cmdb') loadCmdb();
+    if (activeTab === 'cmdb' && !config.DEMO_MODE) loadCmdb();
   }, [activeTab]);
 
   // Projected Requests Slider state
@@ -139,12 +142,14 @@ export default function ControlTower() {
   };
 
   useEffect(() => {
+    if (config.DEMO_MODE) return; // no server to load from
     loadData();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Poll stats and audit logs every 8 seconds when dashboard is open
   useEffect(() => {
+    if (config.DEMO_MODE) return undefined;
     const interval = setInterval(async () => {
       try {
         const [statsData, logsData] = await Promise.all([
@@ -162,6 +167,7 @@ export default function ControlTower() {
 
   // Live simulation log append (Visibility tab)
   useEffect(() => {
+    if (config.DEMO_MODE) return undefined;
     const logInterval = setInterval(() => {
       if (activeTab !== 'visibility') return;
       const agents = [
@@ -297,21 +303,29 @@ export default function ControlTower() {
             <Shield className="w-6 h-6 animate-pulse" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-primary-650 to-accent-500 bg-clip-text text-transparent">AI Control Tower</h1>
+            <h1 className="text-2xl font-bold text-surface-900 dark:text-white">AI Control Tower</h1>
             <p className="text-sm text-surface-600 dark:text-surface-400 mt-0.5">
               Multi-agent coordination, governance toggles, real-time query compliance audits, and performance telemetry.
             </p>
           </div>
         </div>
 
-        <button
-          onClick={loadData}
-          className="flex items-center gap-2 px-4 py-2 border border-white/10 dark:border-white/5 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"
-        >
-          <RefreshCw className="w-4 h-4" />
-          Refresh Stats
-        </button>
+        {!config.DEMO_MODE && (
+          <button
+            onClick={loadData}
+            className="flex items-center gap-2 px-4 py-2 border border-white/10 dark:border-white/5 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02]"
+          >
+            <RefreshCw className="w-4 h-4" />
+            Refresh Stats
+          </button>
+        )}
       </div>
+
+      {config.DEMO_MODE && (
+        <div className="px-4 py-3 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-amber-800 dark:text-amber-300 text-xs">
+          <strong className="font-semibold">Demo mode:</strong> no server is connected. This page shows how the Control Tower is laid out; nothing on it is live.
+        </div>
+      )}
 
       {/* Control Tabs Pill Selector */}
       <div className="flex flex-wrap gap-2 p-1.5 glass rounded-2xl border border-white/10 dark:border-white/5 max-w-2xl">
@@ -353,7 +367,7 @@ export default function ControlTower() {
               <div className="glass-card">
                 <h3 className="text-lg font-bold text-surface-800 dark:text-surface-100 mb-4 flex items-center gap-2">
                   <Server className="w-5 h-5 text-primary-500" />
-                  Active AI Agents Registry
+                  {config.DEMO_MODE ? 'AI Agents Registry' : 'Active AI Agents Registry'}
                 </h3>
                 <div className="space-y-4">
                   {[
@@ -362,7 +376,7 @@ export default function ControlTower() {
                     { name: 'Toxicity Guardrail Agent', desc: 'Evaluates questions against abuse taxonomy list and triggers automated block.', role: 'Safety Filter', status: 'Active' },
                     { name: 'PII Sanitization Gateway', desc: 'Recognizes phone numbers, emails, and patient ids to mask before prompt indexing.', role: 'Compliance filter', status: 'Active' },
                     { name: 'Dosage Policy Auditor', desc: 'Appends strict clinical cautions when preparing home remedies is requested.', role: 'Safety Audit', status: 'Idle' },
-                  ].map((agent, i) => (
+                  ].map((agent) => (config.DEMO_MODE ? { ...agent, status: 'Demo' } : agent)).map((agent, i) => (
                     <div
                       key={i}
                       className="p-4 rounded-xl border border-white/5 bg-white/5 dark:bg-white/3 flex items-start justify-between gap-4 hover:border-primary-500/30 transition-all duration-200"
@@ -389,10 +403,12 @@ export default function ControlTower() {
             <div className="glass-card flex flex-col h-[520px]">
               <h3 className="text-lg font-bold text-surface-800 dark:text-surface-100 mb-3 flex items-center gap-2">
                 <Terminal className="w-5 h-5 text-accent-500" />
-                Live Agent Operations Stream
+                {config.DEMO_MODE ? 'Agent Operations Stream' : 'Live Agent Operations Stream'}
               </h3>
               <p className="text-xs text-surface-650 dark:text-surface-400 mb-4">
-                Real-time activity logs streaming from the active agent pipelines in the background.
+                {config.DEMO_MODE
+                  ? 'Activity logs appear here when the app runs with its server.'
+                  : 'Real-time activity logs streaming from the active agent pipelines in the background.'}
               </p>
 
               <div className="flex-1 bg-neutral-950/80 rounded-xl p-4 font-mono text-xs text-emerald-400 overflow-y-auto space-y-2.5 border border-white/5 shadow-inner">
@@ -439,8 +455,8 @@ export default function ControlTower() {
                     </span>
                     <button
                       onClick={() => handleToggle(policy.key)}
-                      disabled={isSaving}
-                      className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-250 ease-in-out focus:outline-none ${
+                      disabled={isSaving || config.DEMO_MODE}
+                      className={`disabled:opacity-50 disabled:cursor-not-allowed relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-250 ease-in-out focus:outline-none ${
                         settings[policy.key] ? 'bg-primary-500' : 'bg-neutral-600 dark:bg-neutral-800'
                       }`}
                     >
@@ -487,7 +503,9 @@ export default function ControlTower() {
                     {auditLogs.length === 0 ? (
                       <tr>
                         <td colSpan="5" className="px-6 py-12 text-center text-surface-600 dark:text-surface-450 font-semibold">
-                          No query audit records found. Ask the RAG assistant a question to populate this trail.
+                          {config.DEMO_MODE
+                            ? 'Demo mode: audit records appear when the app runs with its server.'
+                            : 'No query audit records found. Ask the RAG assistant a question to populate this trail.'}
                         </td>
                       </tr>
                     ) : (
@@ -576,7 +594,7 @@ export default function ControlTower() {
                     </defs>
                   </svg>
                   <div className="absolute flex flex-col items-center">
-                    <span className="text-3xl font-extrabold text-surface-850 dark:text-white">{stats.cpu_usage}%</span>
+                    <span className="text-3xl font-extrabold text-surface-850 dark:text-white">{config.DEMO_MODE ? '—' : `${stats.cpu_usage}%`}</span>
                     <span className="text-[10px] text-surface-500 font-bold uppercase tracking-wider">Active load</span>
                   </div>
                 </div>
@@ -609,7 +627,7 @@ export default function ControlTower() {
                     </defs>
                   </svg>
                   <div className="absolute flex flex-col items-center">
-                    <span className="text-3xl font-extrabold text-surface-850 dark:text-white">{stats.memory_usage}%</span>
+                    <span className="text-3xl font-extrabold text-surface-850 dark:text-white">{config.DEMO_MODE ? '—' : `${stats.memory_usage}%`}</span>
                     <span className="text-[10px] text-surface-500 font-bold uppercase tracking-wider">Allocated RAM</span>
                   </div>
                 </div>
@@ -622,7 +640,9 @@ export default function ControlTower() {
               <div className="glass p-6 rounded-2xl flex flex-col justify-between border border-white/10 dark:border-white/5 space-y-4">
                 <h4 className="font-bold text-surface-800 dark:text-surface-150">Subservice Connectivity</h4>
                 <div className="space-y-3 flex-1 flex flex-col justify-center">
-                  {[
+                  {config.DEMO_MODE ? (
+                    <p className="text-xs text-surface-600 dark:text-surface-400 text-center">No services connected in demo mode.</p>
+                  ) : [
                     ...stats.services.map((svc) => ({
                       name: svc.name,
                       health: svc.healthy,
@@ -842,7 +862,8 @@ export default function ControlTower() {
                   onClick={() => {
                     addToast(`Optimization applied: ${adviceObj.cachingAction}`, 'success');
                   }}
-                  className="w-full btn-primary text-xs py-3 flex items-center justify-center gap-2"
+                  disabled={config.DEMO_MODE}
+                  className="w-full btn-primary text-xs py-3 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <Check className="w-4 h-4" />
                   {adviceObj.cachingAction}
@@ -969,14 +990,14 @@ export default function ControlTower() {
                 )}
                 <button
                   onClick={loadCmdb}
-                  disabled={cmdbLoading}
+                  disabled={cmdbLoading || config.DEMO_MODE}
                   className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-surface-200 dark:border-white/10 hover:bg-surface-100 dark:hover:bg-white/5 text-surface-600 dark:text-surface-300 transition-all"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${cmdbLoading ? 'animate-spin' : ''}`} /> Refresh
                 </button>
                 <button
                   onClick={handleCmdbSync}
-                  disabled={cmdbSyncing}
+                  disabled={cmdbSyncing || config.DEMO_MODE}
                   className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-primary-500 hover:bg-primary-600 text-white shadow-glow transition-all disabled:opacity-60"
                 >
                   <UploadCloud className={`w-3.5 h-3.5 ${cmdbSyncing ? 'animate-bounce' : ''}`} />
@@ -989,12 +1010,12 @@ export default function ControlTower() {
             <div className={`flex items-center gap-3 p-4 rounded-2xl border ${
               cmdbConnected
                 ? 'bg-emerald-500/5 border-emerald-500/20'
-                : 'bg-red-500/5 border-red-500/20'
+                : config.DEMO_MODE ? 'bg-amber-500/5 border-amber-500/20' : 'bg-red-500/5 border-red-500/20'
             }`}>
-              <div className={`w-3 h-3 rounded-full ${cmdbConnected ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`} />
+              <div className={`w-3 h-3 rounded-full ${cmdbConnected ? 'bg-emerald-500 animate-pulse' : config.DEMO_MODE ? 'bg-amber-500' : 'bg-red-500'}`} />
               <div>
                 <p className="text-xs font-bold text-surface-900 dark:text-white">
-                  {cmdbConnected ? 'Connected to ServiceNow' : 'Not Connected'}
+                  {cmdbConnected ? 'Connected to ServiceNow' : config.DEMO_MODE ? 'Demo mode: not connected' : 'Not Connected'}
                 </p>
                 {cmdbError && <p className="text-[10px] text-red-500 mt-0.5">{cmdbError}</p>}
               </div>
